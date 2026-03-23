@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlin Ardon — IT & WordPress Support</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F5F2EB;--ink:#1A1A1A;--muted:#6B6B6B;
+  --accent:#2E6BE6;--accent-light:#EBF1FD;--accent-dark:#1A4FAD;
+  --green:#1D9E75;--green-light:#E1F5EE;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --border:rgba(26,26,26,0.11);--border-med:rgba(26,26,26,0.18);
+  --card:#FFFFFF;--tag:#EDEBE4;--tag-text:#5F5E5A;
+  --shadow:0 2px 16px rgba(0,0,0,0.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;min-height:100vh}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:fadeUp 0.3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(245,242,235,0.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--ink);text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:0.25rem;list-style:none;align-items:center}
+.nav-links a{
+  font-size:0.82rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;
+  transition:all 0.15s;cursor:pointer;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(0,0,0,0.04)}
+.nav-links a.active{color:var(--accent);background:var(--accent-light)}
+.nav-back{
+  display:none;align-items:center;gap:6px;
+  font-size:0.82rem;font-weight:500;color:var(--muted);
+  cursor:pointer;padding:6px 10px;border-radius:6px;
+  transition:all 0.15s;
+}
+.nav-back:hover{color:var(--ink);background:rgba(0,0,0,0.04)}
+.nav-back svg{width:14px;height:14px}
+
+/* HERO */
+.hero{max-width:1100px;margin:0 auto;padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{
+  display:inline-block;font-family:'DM Mono',monospace;font-size:0.72rem;
+  font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-light);
+  padding:4px 12px;border-radius:4px;margin-bottom:1.25rem;
+}
+.hero h1{font-family:'DM Serif Display',serif;font-size:3.4rem;line-height:1.08;color:var(--ink);margin-bottom:1.25rem}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.75;margin-bottom:2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:7px;text-decoration:none;
+  font-size:0.88rem;font-weight:500;cursor:pointer;border:none;
+  transition:all 0.15s;font-family:'Outfit',sans-serif;
+}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border-med)}
+.btn-ghost:hover{background:rgba(0,0,0,0.04)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-dark)}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.stat-card .number{font-family:'DM Serif Display',serif;font-size:2.5rem;color:var(--ink)}
+.stat-card .label{font-size:0.8rem;color:var(--muted);margin-top:4px}
+.stat-card.accent-card{background:var(--accent);border-color:var(--accent)}
+.stat-card.accent-card .number{color:#fff}
+.stat-card.accent-card .label{color:rgba(255,255,255,0.72)}
+
+/* SKILLS BAND */
+.skills-band{background:var(--ink);padding:2.25rem 2rem}
+.skills-band-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.skill-pill{
+  background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.82);
+  border:1px solid rgba(255,255,255,0.14);
+  padding:5px 13px;border-radius:100px;font-size:0.8rem;
+}
+.skill-pill.hi{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* SECTION */
+.section{max-width:1100px;margin:0 auto;padding:4rem 2rem}
+.section-label{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);margin-bottom:0.4rem}
+.section-sub{font-size:0.92rem;color:var(--muted);margin-bottom:2.5rem;max-width:520px;line-height:1.7}
+.divider{border:none;border-top:1px solid var(--border);margin:0 2rem}
+
+/* PROJECT CARDS GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform 0.18s,box-shadow 0.18s;cursor:pointer;
+}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1)}
+.card-top{padding:1.5rem 1.5rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.icon-blue{background:var(--accent-light)}
+.icon-green{background:var(--green-light)}
+.icon-amber{background:var(--amber-light)}
+.card-diff{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.diff-easy{background:var(--green-light);color:var(--green)}
+.diff-med{background:var(--amber-light);color:var(--amber)}
+.card-body{padding:1rem 1.5rem;flex:1}
+.card-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--ink);margin-bottom:0.5rem}
+.card-desc{font-size:0.86rem;color:var(--muted);line-height:1.65}
+.card-tags{padding:1rem 1.5rem 0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--tag);color:var(--tag-text);font-size:0.73rem;padding:3px 9px;border-radius:4px}
+.card-footer{padding:1rem 1.5rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.card-time{font-family:'DM Mono',monospace;font-size:0.73rem;color:var(--muted)}
+.card-time span{color:var(--ink);font-weight:500}
+.card-cta{font-size:0.78rem;font-weight:500;color:var(--accent);display:flex;align-items:center;gap:4px}
+
+/* PROJECT DETAIL PAGE */
+.proj-detail{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.proj-detail-header{margin-bottom:2.5rem}
+.proj-detail-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:1rem}
+.proj-detail-title{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--ink);margin-bottom:0.5rem}
+.proj-detail-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.proj-detail-desc{font-size:1rem;color:var(--muted);line-height:1.75;max-width:640px;margin-bottom:1.5rem}
+.proj-detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2rem}
+
+/* DELIVERABLE BOX */
+.deliverable-box{
+  background:var(--accent-light);border:1px solid rgba(46,107,230,0.2);
+  border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.deliverable-box .d-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.deliverable-box .d-title{font-size:0.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+.deliverable-box .d-text{font-size:0.9rem;color:var(--accent-dark);line-height:1.6}
+
+/* STEPS */
+.steps-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.steps-header h3{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ink)}
+.progress-wrap{margin-bottom:1.75rem}
+.progress-info{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:6px}
+.progress-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:3px;transition:width 0.35s ease}
+.steps-list{display:flex;flex-direction:column;gap:8px}
+.step-item{
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  padding:1rem 1.25rem;display:flex;gap:14px;align-items:flex-start;
+  cursor:pointer;transition:all 0.15s;
+}
+.step-item:hover{border-color:var(--border-med);box-shadow:var(--shadow)}
+.step-item.done{background:var(--green-light);border-color:rgba(29,158,117,0.25)}
+.step-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.78rem;font-weight:500;margin-top:1px;
+  background:var(--tag);color:var(--tag-text);transition:all 0.15s;
+}
+.step-item.done .step-num{background:var(--green);color:#fff}
+.step-content{flex:1}
+.step-title{font-size:0.95rem;font-weight:500;color:var(--ink);margin-bottom:3px}
+.step-item.done .step-title{color:var(--green)}
+.step-desc{font-size:0.84rem;color:var(--muted);line-height:1.65}
+.step-tip{
+  display:inline-block;font-size:0.76rem;color:var(--accent);
+  background:var(--accent-light);padding:3px 9px;border-radius:4px;margin-top:6px;
+}
+.reset-link{font-size:0.78rem;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.reset-link:hover{color:var(--ink)}
+
+/* EXPERIENCE / TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:2.5rem}
+.tl-dot{position:absolute;left:-2rem;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--cream)}
+.tl-dot.muted{background:var(--muted)}
+.tl-co{font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:2px}
+.tl-role{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--ink)}
+.tl-period{font-size:0.78rem;color:var(--muted);margin:2px 0 8px}
+.tl-bullets{font-size:0.87rem;color:var(--muted);line-height:1.7;list-style:none}
+.tl-bullets li{padding-left:1rem;position:relative;margin-bottom:2px}
+.tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--border-med)}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.cert-badge{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:12px}
+.cert-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.cert-name{font-size:0.87rem;font-weight:500;color:var(--ink);line-height:1.3}
+.cert-issuer{font-size:0.74rem;color:var(--muted);margin-top:2px}
+
+/* CONTACT BAND */
+.contact-band{background:var(--ink);color:#fff;padding:4rem 2rem;text-align:center}
+.contact-band h2{font-family:'DM Serif Display',serif;font-size:2.2rem;margin-bottom:0.75rem}
+.contact-band p{font-size:0.92rem;color:rgba(255,255,255,0.55);margin-bottom:2rem}
+.contact-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.contact-link{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.09);color:#fff;
+  border:1px solid rgba(255,255,255,0.18);
+  padding:10px 20px;border-radius:7px;text-decoration:none;
+  font-size:0.86rem;transition:background 0.15s;
+}
+.contact-link:hover{background:rgba(255,255,255,0.16)}
+
+/* BACK TO PROJECTS (on detail pages) */
+.proj-nav-bar{
+  max-width:860px;margin:0 auto;padding:1.5rem 2rem 0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.proj-nav-bar .nav-between{display:flex;gap:8px}
+.proj-nav-btn{
+  font-size:0.8rem;color:var(--muted);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;
+  padding:6px 12px;cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;gap:5px;
+}
+.proj-nav-btn:hover{color:var(--ink);border-color:var(--border-med)}
+.proj-nav-btn:disabled{opacity:0.35;cursor:not-allowed}
+
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.25rem}
+  .hero h1{font-size:2.3rem}
+  nav{padding:0 1.25rem}
+  .nav-links{gap:0}
+  .section{padding:3rem 1.25rem}
+  .proj-detail{padding:2rem 1.25rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <span class="nav-brand" onclick="showPage('home')">Marlin Ardon</span>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a onclick="showPage('projects')" data-page="projects">Projects</a></li>
+    <li><a onclick="showPage('experience')" data-page="experience">Experience</a></li>
+    <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">WordPress & IT Support Specialist</div>
+      <h1>Support that actually <em>fixes things</em></h1>
+      <p class="hero-sub">4+ years in MSP and enterprise helpdesk environments. Fluent in WordPress, Microsoft 365, identity management, and keeping clients happy while the technical complexity stays behind the scenes.</p>
+      <div class="hero-btns">
+        <button class="btn btn-dark" onclick="showPage('projects')">See portfolio projects →</button>
+        <button class="btn btn-ghost" onclick="showPage('contact')">Get in touch</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card accent-card"><div class="number">4+</div><div class="label">Years in IT support</div></div>
+      <div class="stat-card"><div class="number">90+</div><div class="label">SaaS apps administered</div></div>
+      <div class="stat-card"><div class="number">L1–2</div><div class="label">Technical support</div></div>
+      <div class="stat-card"><div class="number">C1</div><div class="label">English proficiency</div></div>
+    </div>
+  </div>
+
+  <div class="skills-band">
+    <div class="skills-band-inner">
+      <div class="skill-pill hi">WordPress</div>
+      <div class="skill-pill hi">Ticket management</div>
+      <div class="skill-pill hi">Google Search Console</div>
+      <div class="skill-pill hi">Client communication</div>
+      <div class="skill-pill">NinjaOne / Kaseya</div>
+      <div class="skill-pill">Microsoft 365</div>
+      <div class="skill-pill">Okta / JumpCloud</div>
+      <div class="skill-pill">IT Glue documentation</div>
+      <div class="skill-pill">CrowdStrike EDR</div>
+      <div class="skill-pill">Azure AD / Entra</div>
+      <div class="skill-pill">GDPR & HIPAA</div>
+      <div class="skill-pill">PowerShell</div>
+      <div class="skill-pill">SLA management</div>
+      <div class="skill-pill">Jamf (macOS)</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section">
+    <div class="section-label">Portfolio highlights</div>
+    <div class="section-title">Featured projects</div>
+    <div class="section-sub">Click any project to explore the full deliverable and step-by-step process.</div>
+    <div class="projects-grid" id="home-proj-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PROJECTS PAGE -->
+<div class="page" id="page-projects">
+  <div class="section">
+    <div class="section-label">Portfolio</div>
+    <div class="section-title">All projects</div>
+    <div class="section-sub">Six hands-on projects built to demonstrate real WordPress helpdesk skills. Click any card to view the full deliverable.</div>
+    <div class="projects-grid" id="all-proj-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PROJECT DETAIL (dynamic) -->
+<div class="page" id="page-project-detail">
+  <div class="proj-nav-bar">
+    <button class="proj-nav-btn" onclick="showPage('projects')">← Back to all projects</button>
+    <div class="proj-nav-between">
+      <button class="proj-nav-btn" id="btn-prev-proj" onclick="navigateProject(-1)">← Previous</button>
+      <button class="proj-nav-btn" id="btn-next-proj" onclick="navigateProject(1)">Next →</button>
+    </div>
+  </div>
+  <div class="proj-detail" id="proj-detail-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ EXPERIENCE PAGE -->
+<div class="page" id="page-experience">
+  <div class="section">
+    <div class="section-label">Background</div>
+    <div class="section-title">Work experience</div>
+    <div class="section-sub">Progressive technical support career from customer service to MSP-level endpoint and SaaS administration.</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-co">Skycom — Techvera · MSP</div>
+        <div class="tl-role">IT Service Desk Specialist</div>
+        <div class="tl-period">July 2022 – January 2026</div>
+        <ul class="tl-bullets">
+          <li>Delivered Level 1 & Level 2 support across multiple client environments</li>
+          <li>Managed RMM tools: NinjaOne, Kaseya, Jamf for endpoint monitoring</li>
+          <li>Administered Microsoft 365 & Google Workspace — provisioning, licensing, permissions</li>
+          <li>Supported Okta & JumpCloud identity platforms: SSO, MFA, auth incidents</li>
+          <li>Administered 90+ SaaS applications across multiple client companies</li>
+          <li>Maintained SOPs and documentation in IT Glue; consistently met SLA targets</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot muted"></div>
+        <div class="tl-co">Atento</div>
+        <div class="tl-role">Chat Customer Service Representative</div>
+        <div class="tl-period">March 2021 – May 2022</div>
+        <ul class="tl-bullets">
+          <li>Handled customer inquiries, complaints, and order info via chat</li>
+          <li>Processed refunds and escalated complex issues to appropriate teams</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot muted"></div>
+        <div class="tl-co">Concentrix — HP</div>
+        <div class="tl-role">Tech Support Representative</div>
+        <div class="tl-period">March 2018 – January 2021</div>
+        <ul class="tl-bullets">
+          <li>Provided technical support for hardware, OS, and software applications</li>
+          <li>Performed troubleshooting, system configuration, and software installation</li>
+          <li>Diagnosed system performance and connectivity issues for end users</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot muted"></div>
+        <div class="tl-co">Convergys</div>
+        <div class="tl-role">Customer Service Representative</div>
+        <div class="tl-period">November 2015 – September 2016</div>
+        <ul class="tl-bullets">
+          <li>Managed customer communications via phone and chat</li>
+          <li>Resolved account and service-related concerns</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <hr class="divider">
+  <div class="section">
+    <div class="section-label">Credentials</div>
+    <div class="section-title">Certifications</div>
+    <div class="section-sub">Industry-recognized certifications in cloud, security, compliance, and networking.</div>
+    <div class="certs-grid">
+      <div class="cert-badge"><div class="cert-icon">☁️</div><div><div class="cert-name">Azure Fundamentals (AZ-900)</div><div class="cert-issuer">Microsoft · 2022</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🛡️</div><div><div class="cert-name">Cybersecurity Training</div><div class="cert-issuer">Techvera, LLC · 2025</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🌐</div><div><div class="cert-name">CCNA: Introduction to Networks</div><div class="cert-issuer">Don Bosco University · 2024</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🔏</div><div><div class="cert-name">GDPR Training</div><div class="cert-issuer">2023</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🏥</div><div><div class="cert-name">HIPAA Compliance Training</div><div class="cert-issuer">2023</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🎓</div><div><div class="cert-name">Computer Science Engineering</div><div class="cert-issuer">Don Bosco University · In progress</div></div></div>
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="section-label">Education</div>
+    <div class="section-title">Languages</div>
+    <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+      <div class="cert-badge"><div class="cert-icon">🇸🇻</div><div><div class="cert-name">Spanish</div><div class="cert-issuer">Native</div></div></div>
+      <div class="cert-badge"><div class="cert-icon">🇺🇸</div><div><div class="cert-name">English</div><div class="cert-issuer">C1 — Advanced</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="section" style="max-width:640px">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Let's work together</div>
+    <div class="section-sub">Available for WordPress helpdesk and IT support roles. C1 English. Based in Soyapango, El Salvador.</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:2rem">
+      <a class="contact-link" style="background:var(--card);color:var(--ink);border:1px solid var(--border);justify-content:flex-start;border-radius:10px;padding:1rem 1.25rem" href="mailto:marlinardon403@gmail.com">
+        <span style="font-size:18px">✉️</span>
+        <div><div style="font-size:0.78rem;color:var(--muted);margin-bottom:1px">Email</div><div style="font-weight:500">marlinardon403@gmail.com</div></div>
+      </a>
+      <a class="contact-link" style="background:var(--card);color:var(--ink);border:1px solid var(--border);justify-content:flex-start;border-radius:10px;padding:1rem 1.25rem" href="tel:+50375393226">
+        <span style="font-size:18px">📞</span>
+        <div><div style="font-size:0.78rem;color:var(--muted);margin-bottom:1px">Phone</div><div style="font-weight:500">+503 7539 3226</div></div>
+      </a>
+      <div class="contact-link" style="background:var(--card);color:var(--ink);border:1px solid var(--border);justify-content:flex-start;border-radius:10px;padding:1rem 1.25rem">
+        <span style="font-size:18px">📍</span>
+        <div><div style="font-size:0.78rem;color:var(--muted);margin-bottom:1px">Location</div><div style="font-weight:500">Soyapango, San Salvador, El Salvador</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    id:0,icon:'🔧',color:'blue',diff:'easy',diffLabel:'Easy',time:'3–5 hours',
+    title:'WordPress site audit & diagnostic report',
+    short:'Set up a local WordPress environment, intentionally break things, diagnose and document fixes like a real L1 support case.',
+    desc:'Using LocalWP, set up a local WordPress environment, install common plugins, intentionally trigger three classic failure scenarios — plugin conflicts, broken permalinks, and the white screen of death — then document every diagnosis and resolution step in a professional client-facing report.',
+    tags:['LocalWP','WordPress admin','Troubleshooting','Documentation'],
+    deliverable:'A PDF client-facing report with screenshots: issue summary, diagnosis steps, root cause, resolution, and recommendations — formatted like a real Level 1 support case.',
+    steps:[
+      {t:'Download and install LocalWP',d:'Go to localwp.com and download the free desktop app. Install and open it.',tip:'Free — no account needed'},
+      {t:'Create a new local WordPress site',d:'Click "Create a new site", name it something like "TestClient", use all defaults for PHP and MySQL, click "Add site". It sets up automatically in about 60 seconds.'},
+      {t:'Log in to the WordPress admin',d:'In LocalWP, click "WP Admin". Default login is admin / admin. This is your sandbox — you can break anything safely here.'},
+      {t:'Install 3–4 common plugins',d:'Go to Plugins → Add New. Install: Yoast SEO, Contact Form 7, WooCommerce, and Elementor. These are the most frequent plugins you\'ll encounter in support tickets.'},
+      {t:'Scenario 1 — create a plugin conflict',d:'Install both "Classic Editor" and "Gutenberg" at the same time. Note any error messages or layout issues. Screenshot every error.',tip:'Screenshot every error you see'},
+      {t:'Scenario 2 — break the permalinks',d:'Go to Settings → Permalinks, change from "Post name" to "Plain", save, then try visiting a post — you\'ll get 404 errors. Fix it by switching back and saving again.'},
+      {t:'Scenario 3 — trigger a white screen',d:'Via LocalWP\'s file manager, open wp-config.php and add a random character to create a PHP syntax error. See the white screen. Remove the character to fix it.'},
+      {t:'Document each issue and fix',d:'For each scenario write: what the symptom was, what you checked, what caused it, what fixed it. Keep it to 3–5 sentences per issue. This becomes your report content.'},
+      {t:'Write the client-facing report',d:'Create a Google Doc with sections: Summary, Issues Found, Steps Taken, Resolution, Recommendations. Use plain English — assume the client is non-technical.'},
+      {t:'Add screenshots and export as PDF',d:'Paste screenshots beside each issue, labeled clearly ("Figure 1: 404 error after permalink change"). Export as PDF. This is your deliverable.'},
+    ]
+  },
+  {
+    id:1,icon:'📋',color:'green',diff:'easy',diffLabel:'Easy',time:'4–6 hours',
+    title:'Client support SOP library',
+    short:'Write 6 Standard Operating Procedures for common WordPress helpdesk scenarios, in both technical and plain-English versions.',
+    desc:'Write a set of 6 Standard Operating Procedures covering the most common WordPress support issues. Format them in two versions: a detailed internal technical doc (IT Glue style) and a plain-English client-facing FAQ. Demonstrates documentation skills and communication adaptability.',
+    tags:['Technical writing','SOPs','Client comms','IT Glue style'],
+    deliverable:'A Google Doc or PDF with 6 complete SOPs in two formats — one technical (for internal use) and one plain-English (for clients) — organized in clearly labeled sections.',
+    steps:[
+      {t:'Choose your 6 SOP topics',d:'Cover these: (1) WordPress password reset, (2) Plugin update failure, (3) White Screen of Death, (4) Contact form not sending emails, (5) SSL certificate error, (6) Slow or timing out site.'},
+      {t:'Set up the document structure',d:'Create one Google Doc. Use Heading 1 for each SOP title, Heading 2 for sections: "When to use", "Steps", "If it doesn\'t work", "Escalation criteria".'},
+      {t:'SOP 1 — WordPress password reset',d:'Steps: go to /wp-login.php → Lost password → enter email → check inbox → click link → set new password. Include: what to do if the email doesn\'t arrive (check spam, verify the email on file).',tip:'Number the steps, don\'t use bullets'},
+      {t:'SOP 2 — Plugin update failure',d:'Steps: check recent plugin updates in Dashboard → Updates → deactivate the last-updated plugin → test site. If fixed, that\'s the culprit. Add rollback steps using a backup or the WP Rollback plugin.'},
+      {t:'SOP 3 — White Screen of Death',d:'Steps: check PHP errors in the error log, disable all plugins via FTP or file manager, switch to default theme (twentytwentyfour), re-enable plugins one by one to isolate the cause.'},
+      {t:'SOP 4 — Contact form not sending',d:'Steps: check spam folder, verify SMTP settings, install WP Mail SMTP plugin, send a test email. Common cause: shared hosting blocks port 25. Solution: use Gmail SMTP or Mailgun.'},
+      {t:'SOP 5 — SSL certificate error',d:'Steps: check certificate expiry (click the padlock in browser), log into hosting control panel, renew Let\'s Encrypt cert or contact host. If expired under 24hrs it may auto-renew.'},
+      {t:'SOP 6 — Slow or timing out site',d:'Steps: run through GT Metrix, check image sizes, check active plugin count, check hosting plan. Quick wins: install WP Super Cache, compress images with Smush, disable unused plugins.'},
+      {t:'Write the client-facing FAQ version',d:'Rewrite the same 6 topics in friendly, non-technical language. No jargon. Imagine explaining to someone who\'s never logged into WordPress before.'},
+      {t:'Export and organize',d:'Export as PDF. Create a folder called "WordPress Support SOPs" with two subfolders: "Internal (technical)" and "Client-facing (plain English)".'},
+    ]
+  },
+  {
+    id:2,icon:'📊',color:'amber',diff:'easy',diffLabel:'Easy',time:'2–3 hours',
+    title:'Google Search Console walkthrough',
+    short:'Connect a live WordPress site to GSC, identify real issues, and write a plain-English client summary of every finding.',
+    desc:'Connect a live WordPress site to Google Search Console, navigate every key report, identify real issues such as crawl errors, mobile usability warnings, and indexing gaps, then write a plain-English summary that a non-technical client can understand and act on.',
+    tags:['Google Search Console','SEO basics','Client reporting','WordPress'],
+    deliverable:'A Google Doc with annotated screenshots from every GSC section visited, plus a clean 1-page plain-English client summary with findings and recommendations.',
+    steps:[
+      {t:'Set up a live WordPress site to use',d:'If you completed Project 6, use that URL. Otherwise sign up for a free WordPress.com site. You need a live public URL — localhost won\'t work with GSC.',tip:'WordPress.com free plan works fine here'},
+      {t:'Sign in to Google Search Console',d:'Go to search.google.com/search-console. Click "Add property" and enter your full site URL.'},
+      {t:'Verify ownership via Yoast SEO',d:'Choose the HTML tag method. Copy the meta tag GSC gives you. In WordPress, go to Yoast SEO → General → Webmaster Tools → paste the tag → save. Click Verify in GSC.'},
+      {t:'Submit your sitemap',d:'In GSC go to Sitemaps → enter "sitemap_index.xml" (Yoast generates this automatically) → Submit. This tells Google to crawl your pages.'},
+      {t:'Explore the Coverage report',d:'Go to Indexing → Pages. Note which pages are indexed, which have errors (404s, noindex tags), which are excluded. Screenshot each category.'},
+      {t:'Check Mobile Usability',d:'Go to Experience → Mobile Usability. Common issues: text too small, clickable elements too close, content wider than screen. Screenshot any issues found.'},
+      {t:'Check Core Web Vitals',d:'Go to Experience → Core Web Vitals. Look at LCP (loading speed), FID (interactivity), CLS (layout shift). Note which pages pass or fail.'},
+      {t:'Check the Performance report',d:'Go to Performance → Search results. Look at total clicks, impressions, average CTR, average position. Screenshot the overview.'},
+      {t:'Document every finding with a screenshot',d:'For each section visited, paste the screenshot into a Google Doc and write 2–3 sentences: what you saw, what it means, and what action you\'d recommend.'},
+      {t:'Write the 1-page client summary',d:'Sections: "What we checked", "What we found", "What we recommend". Avoid jargon — say "how fast your page loads" instead of "LCP". This is your key deliverable.'},
+    ]
+  },
+  {
+    id:3,icon:'🎫',color:'blue',diff:'med',diffLabel:'Medium',time:'4–8 hours',
+    title:'Mock ticket queue simulation',
+    short:'Write 10 realistic support tickets from clients of varying skill levels, draft professional responses, and practice escalation decisions.',
+    desc:'Create 10 fictional support tickets from clients of varying technical skill levels, then draft professional, empathetic responses for each. Include triage decisions — what to resolve at L1 versus what to escalate — and write formal escalation notes for 3 tickets. The closest thing to a live audition.',
+    tags:['Ticket writing','Escalation logic','Client empathy','FreeScout style'],
+    deliverable:'A PDF document with all 10 tickets, responses, triage decisions, and 3 internal escalation notes — plus a summary table showing ticket type, complexity level, and resolution status.',
+    steps:[
+      {t:'Create 10 fictional client profiles',d:'Write 10 clients with names, business types, and tech skill levels. Mix it up: a 60-year-old restaurant owner (low tech), a marketing manager (medium), a developer (high). Realistic variation makes responses more valuable.'},
+      {t:'Ticket 1 — simple password reset (low-tech client)',d:'Client: panicked, non-technical. "I can\'t log into my website!! I have a meeting in an hour and need to update the homepage. Please help!!" Write a calm, empathetic response with numbered steps.'},
+      {t:'Ticket 2 — broken site after plugin update',d:'"I updated some plugins this morning like my web person told me to and now my whole site is just white. Did I do something wrong?" Write response + resolution steps.'},
+      {t:'Ticket 3 — contact form not working',d:'"Our contact form has not been delivering emails for about 2 weeks. We may have missed leads. I checked spam and nothing." Write response, ask 2 clarifying questions, outline next steps.'},
+      {t:'Ticket 4 — Google ranking dropped (escalation)',d:'"Our site dropped from page 1 to page 3 on Google overnight. Nothing changed on our end. Can you fix it?" Respond professionally, explain this is outside L1 scope, escalate with a note.',tip:'Practice your escalation message here'},
+      {t:'Ticket 5 — SSL error on checkout (urgent)',d:'"Customers are getting a security warning when checking out. We are losing sales RIGHT NOW." Write a prioritized, empathetic response and a formal escalation note for the senior tech.'},
+      {t:'Tickets 6–8 — three more scenarios',d:'Pick from: slow site, broken image gallery, login redirect loop, or WP update changed the layout. Write the client message and your response for each.'},
+      {t:'Tickets 9–10 — frustrated and angry clients',d:'Write two tickets from frustrated clients — one mildly annoyed, one quite angry. Practice de-escalation: acknowledge frustration, take ownership, give a clear next step, set timing expectations.'},
+      {t:'Write 3 internal escalation notes',d:'For tickets 4, 5, and one other: write a formal internal note as if sending to a senior tech. Include: ticket ID, client name, issue summary, steps already taken, what you need from them.'},
+      {t:'Format as a portfolio document',d:'Organize in a Google Doc or PDF with a cover page. Add a summary table at the start showing each ticket\'s type, tech complexity, and whether it was resolved or escalated.'},
+    ]
+  },
+  {
+    id:4,icon:'🔒',color:'green',diff:'med',diffLabel:'Medium',time:'4–6 hours',
+    title:'WordPress security hardening checklist',
+    short:'Apply and document 9 security hardening steps on a local WordPress install, linking each step to GDPR and cybersecurity principles.',
+    desc:'Using a fresh local WordPress install, apply and document a full security hardening checklist: change admin credentials, configure Wordfence, enable 2FA, limit login attempts, disable XML-RPC, check file permissions, force HTTPS, add security headers, and lock down the dashboard. Deliver as a reusable PDF checklist with rationale for every step.',
+    tags:['Security','Wordfence','GDPR','2FA','WordPress hardening'],
+    deliverable:'A one-page PDF security hardening checklist with checkboxes, a "why this matters" note for each item, and a section linking steps to GDPR and cybersecurity compliance principles.',
+    steps:[
+      {t:'Create a fresh local WordPress site',d:'In LocalWP, create a new site called "SecurityAudit". A clean install ensures every step you document is reproducible.'},
+      {t:'Change the default admin username',d:'Go to Users → Add New. Create a new Administrator with a strong unique username. Log out, log back in as the new user, then delete the original "admin" account.',tip:'"admin" is the #1 attacked username in WordPress'},
+      {t:'Install and configure Wordfence',d:'Plugins → Add New → search "Wordfence Security" → Install → Activate. Go through the setup wizard and run a full scan. Note any warnings even on a fresh install.'},
+      {t:'Enable two-factor authentication',d:'In Wordfence → Login Security → enable 2FA. Set it up using Google Authenticator or Authy on your phone. Document each step clearly — this goes in your checklist.'},
+      {t:'Limit login attempts',d:'Wordfence handles this, but also install "Limit Login Attempts Reloaded" as a redundant layer. Set it to lock out after 3 failed attempts for 20 minutes. Screenshot the settings.'},
+      {t:'Disable XML-RPC',d:'In LocalWP\'s file manager, add to .htaccess: <Files xmlrpc.php> Order Deny,Allow Deny from all </Files>. Verify by visiting /xmlrpc.php — you should get a 403 error.'},
+      {t:'Check and document file permissions',d:'Via LocalWP\'s shell, check that no PHP files have 777 permissions and that wp-config.php is set to 600. Document the correct permissions for each file type in your checklist.'},
+      {t:'Force HTTPS and add security headers',d:'Install "Really Simple SSL". Then in .htaccess, add headers: X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy. Document what each header does.'},
+      {t:'Disable dashboard file editing',d:'Add define(\'DISALLOW_FILE_EDIT\', true); to wp-config.php. Verify by going to Appearance — the "Theme File Editor" should disappear.'},
+      {t:'Write the final checklist PDF',d:'Create a one-page PDF with all 9 steps, a checkbox for each, a "why this matters" note per item, and a section connecting each step to GDPR or cybersecurity fundamentals.'},
+    ]
+  },
+  {
+    id:5,icon:'🌐',color:'amber',diff:'med',diffLabel:'Medium',time:'6–10 hours',
+    title:'Live WordPress demo site',
+    short:'Build a real WordPress site on free hosting with a live URL, then document a real problem you encountered and solved.',
+    desc:'Spin up a real WordPress site on InfinityFree hosting, build a small business portfolio with homepage, about page, and working contact form using Elementor and Contact Form 7, then document one real issue you encounter along the way. A live URL in your portfolio is the most concrete proof of WordPress skill.',
+    tags:['Live URL','WordPress.com / InfinityFree','Elementor','Contact forms'],
+    deliverable:'A live WordPress site at a public URL, plus a 1-page write-up documenting: what you built, the tools you used, one real problem you hit, and how you solved it.',
+    steps:[
+      {t:'Sign up for InfinityFree hosting',d:'Go to infinityfree.com, create a free account. You\'ll get a subdomain like yourname.infinityfreeapp.com and full WordPress hosting at no cost.',tip:'More control than WordPress.com free plan'},
+      {t:'Install WordPress via Softaculous',d:'In the InfinityFree control panel go to Softaculous Apps → WordPress → Install. Fill in site name, admin email, username, and password. Click Install — takes about 2 minutes.'},
+      {t:'Log in and install the Astra theme',d:'Go to yoursite.infinityfreeapp.com/wp-admin. Log in. Go to Appearance → Themes → Add New. Search "Astra" — lightweight, professional, and common on client sites. Install and activate.'},
+      {t:'Install Elementor page builder',d:'Plugins → Add New → search "Elementor" → Install → Activate. This is the most widely used WordPress page builder and very likely what the clients you\'ll support are using.'},
+      {t:'Build the homepage',d:'Pages → Add New → title it "Home" → Edit with Elementor. Build: a hero section with your name and title, a skills/services section with 3 columns, and an about section. Use drag-and-drop.'},
+      {t:'Build an About page',d:'Create a new page called "About". Write a 2–3 paragraph bio. Add your skills list and certifications. Shows you can manage WordPress pages and content — a core support skill.'},
+      {t:'Set up Contact Form 7',d:'Install "Contact Form 7". Create a form with: Name, Email, Subject, Message fields and a Submit button. Embed it on a new "Contact" page using the shortcode. Test that it sends.'},
+      {t:'Configure the homepage and navigation',d:'Settings → Reading → set "Your homepage displays" to "A static page" → choose Home. Appearance → Menus → create a menu with Home, About, Contact → assign to primary navigation.'},
+      {t:'Document one real problem you hit',d:'Something will go wrong — and that\'s the most valuable part of this project. Screenshot the error, describe what you tried, explain what fixed it. This shows real problem-solving in action.'},
+      {t:'Share the live URL',d:'Copy your URL (e.g. https://yourname.infinityfreeapp.com). Add it to this portfolio and your resume. Write a 2–3 sentence description: what the site is, what you used, what issue you solved.'},
+    ]
+  }
+];
+
+let currentProjectId = 0;
+const stepState = {};
+
+function getStepKey(pid,idx){ return 'step_'+pid+'_'+idx; }
+function isStepDone(pid,idx){ try{ return localStorage.getItem(getStepKey(pid,idx))==='1'; }catch(e){ return stepState[getStepKey(pid,idx)]||false; } }
+function setStepDone(pid,idx,val){ try{ if(val) localStorage.setItem(getStepKey(pid,idx),'1'); else localStorage.removeItem(getStepKey(pid,idx)); }catch(e){ stepState[getStepKey(pid,idx)]=val; } }
+
+function countDone(pid){ return PROJECTS[pid].steps.filter((_,i)=>isStepDone(pid,i)).length; }
+
+function projectCardHTML(p, showFull){
+  const iconClass = p.color==='blue'?'icon-blue':p.color==='green'?'icon-green':'icon-amber';
+  const diffClass = p.diff==='easy'?'diff-easy':'diff-med';
+  const done = countDone(p.id);
+  const total = p.steps.length;
+  return `<div class="project-card" onclick="openProject(${p.id})">
+    <div class="card-top">
+      <div class="card-icon ${iconClass}">${p.icon}</div>
+      <div class="card-diff ${diffClass}">${p.diffLabel} · ${p.time}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.short}</div>
+    </div>
+    <div class="card-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="card-footer">
+      <div class="card-time">${done}/<span>${total}</span> steps done</div>
+      <div class="card-cta">View project →</div>
+    </div>
+  </div>`;
+}
+
+function renderProjectGrids(){
+  document.getElementById('home-proj-grid').innerHTML = PROJECTS.slice(0,3).map(p=>projectCardHTML(p)).join('');
+  document.getElementById('all-proj-grid').innerHTML = PROJECTS.map(p=>projectCardHTML(p)).join('');
+}
+
+function openProject(id){
+  currentProjectId = id;
+  renderProjectDetail(id);
+  showPage('project-detail');
+  window.scrollTo(0,0);
+}
+
+function navigateProject(dir){
+  const next = currentProjectId + dir;
+  if(next>=0 && next<PROJECTS.length) openProject(next);
+}
+
+function renderProjectDetail(id){
+  const p = PROJECTS[id];
+  const iconClass = p.color==='blue'?'icon-blue':p.color==='green'?'icon-green':'icon-amber';
+  const diffClass = p.diff==='easy'?'diff-easy':'diff-med';
+  const done = countDone(id);
+  const total = p.steps.length;
+  const pct = Math.round(done/total*100);
+
+  const stepsHTML = p.steps.map((s,i)=>{
+    const isDone = isStepDone(id,i);
+    return `<div class="step-item${isDone?' done':''}" id="step-${id}-${i}" onclick="toggleStep(${id},${i})">
+      <div class="step-num">${isDone?'✓':(i+1)}</div>
+      <div class="step-content">
+        <div class="step-title">${s.t}</div>
+        <div class="step-desc">${s.d}</div>
+        ${s.tip?`<div class="step-tip">Tip: ${s.tip}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('proj-detail-content').innerHTML = `
+    <div class="proj-detail-header">
+      <div class="proj-detail-icon ${iconClass}">${p.icon}</div>
+      <div class="proj-detail-title">${p.title}</div>
+      <div class="proj-detail-meta">
+        <span class="card-diff ${diffClass}">${p.diffClass} ${p.diffLabel}</span>
+        <span class="tag">⏱ ${p.time}</span>
+      </div>
+      <div class="proj-detail-desc">${p.desc}</div>
+      <div class="proj-detail-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="deliverable-box">
+      <div class="d-icon">📄</div>
+      <div>
+        <div class="d-title">Final deliverable</div>
+        <div class="d-text">${p.deliverable}</div>
+      </div>
+    </div>
+    <div class="steps-header">
+      <h3>Step-by-step guide</h3>
+      <span class="reset-link" onclick="resetProject(${id})">Reset progress</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info"><span>${done} of ${total} steps complete</span><span>${pct}%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="pfill-${id}" style="width:${pct}%"></div></div>
+    </div>
+    <div class="steps-list">${stepsHTML}</div>
+  `;
+
+  document.getElementById('btn-prev-proj').disabled = id===0;
+  document.getElementById('btn-next-proj').disabled = id===PROJECTS.length-1;
+}
+
+function toggleStep(pid,idx){
+  const newVal = !isStepDone(pid,idx);
+  setStepDone(pid,idx,newVal);
+  const el = document.getElementById(`step-${pid}-${idx}`);
+  if(el){
+    el.classList.toggle('done',newVal);
+    el.querySelector('.step-num').textContent = newVal?'✓':(idx+1);
+    el.querySelector('.step-title').style.color = newVal?'var(--green)':'';
+  }
+  updateProgress(pid);
+  renderProjectGrids();
+}
+
+function updateProgress(pid){
+  const done = countDone(pid);
+  const total = PROJECTS[pid].steps.length;
+  const pct = Math.round(done/total*100);
+  const fill = document.getElementById(`pfill-${pid}`);
+  if(fill) fill.style.width = pct+'%';
+  const info = fill&&fill.closest('.progress-wrap')&&fill.closest('.progress-wrap').querySelector('.progress-info');
+  if(info) info.innerHTML = `<span>${done} of ${total} steps complete</span><span>${pct}%</span>`;
+}
+
+function resetProject(pid){
+  PROJECTS[pid].steps.forEach((_,i)=>setStepDone(pid,i,false));
+  renderProjectDetail(pid);
+  renderProjectGrids();
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.page===name || (name==='project-detail' && a.dataset.page==='projects'));
+  });
+  window.scrollTo(0,0);
+}
+
+renderProjectGrids();
+</script>
+</body>
+</html>
